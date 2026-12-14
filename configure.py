@@ -12,5 +12,5 @@ field = 'SUPABASE_ANON_KEY: ""'
 if example.count(field) != 1:
     raise SystemExit("Check config.example.js")
 data = example.replace(field, f'SUPABASE_ANON_KEY: "{key}"')
-for folder in ("dima", "studio"):
+for folder in ("dima", "studio", "carousel"):
     (root / "site" / folder / "config.js").write_text(data, encoding="utf-8")

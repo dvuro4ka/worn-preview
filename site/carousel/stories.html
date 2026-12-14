@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://lzzqtjedilnwjnqauddk.supabase.co; img-src 'self' data: https://lzzqtjedilnwjnqauddk.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Журнал — WORN</title>
+  <meta name="description" content="Журнал WORN: заметки об одежде из отбора.">
+  <link rel="canonical" href="https://wornitem.ru/stories.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://dvuro4ka.github.io/worn-preview/carousel/stories.html">
+  <meta property="og:title" content="Журнал — WORN">
+  <meta property="og:description" content="Заметки об одежде из отбора WORN.">
+  <meta property="og:image" content="https://dvuro4ka.github.io/worn-preview/carousel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Журнал — WORN">
+  <meta name="twitter:image" content="https://dvuro4ka.github.io/worn-preview/carousel.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='6' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23f0f0f0'%3EW%3C/text%3E%3Ccircle cx='53' cy='43' r='5' fill='%23c7ff36'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=53">
+</head>
+<body data-page="stories">
+  <header class="top">
+    <a class="skip-link" href="#main">К содержанию</a>
+    <a class="logo" href="index.html" aria-label="WORN, главная">WORN<span>.</span></a>
+    <nav class="site-links" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="stories.html" aria-current="page">Журнал</a>
+      <a href="https://t.me/wornitem" data-telegram target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="saved-nav" id="savedNav" href="catalog.html?saved=1" aria-label="Избранное">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 5.2A5.7 5.7 0 0 0 12 6.4a5.7 5.7 0 0 0-8.7-1.2C.9 7.7 1.4 11.6 4 14.2L12 21l8-6.8c2.6-2.6 3.1-6.5.7-9Z"/></svg><span>Избранное</span><span id="savedCount" hidden></span>
+    </a>
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Открыть меню" aria-controls="menuDropdown" aria-expanded="false">
+      <svg class="menu-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <g class="menu-lines">
+          <path d="M3 6h13M8 18h13"/>
+          <path class="menu-accent" d="M3 12h18"/>
+        </g>
+        <path class="menu-cross" d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+    <nav id="menuDropdown" class="menu-dropdown" aria-label="Меню" hidden>
+      <a class="menu-item menu-nav-item" href="index.html">Главная</a>
+      <a class="menu-item menu-nav-item" href="catalog.html">Каталог</a>
+      <a class="menu-item menu-nav-item" href="stories.html" aria-current="page">Журнал</a>
+      <a class="menu-item menu-nav-item" href="https://t.me/wornitem" data-telegram target="_blank" rel="noopener">Telegram</a>
+      <div class="menu-separator"></div>
+      <button id="menuDiscount" class="menu-item" type="button" aria-haspopup="dialog">Скидки <span id="menuOffer"></span></button>
+      <button id="menuDelivery" class="menu-item" type="button" aria-haspopup="dialog">Доставка</button>
+      <button id="menuReturn" class="menu-item" type="button" aria-haspopup="dialog">Возврат</button>
+    </nav>
+    <div class="menu-shade" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="stories-page" tabindex="-1">
+    <div class="sectionhead">
+      <div>
+        <h1>Журнал</h1>
+        <p class="journal-lead">Заметки об одежде из отбора WORN.</p>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="filter-block">
+        <p class="filter-label">Тема</p>
+        <div class="filter-row" id="storyFilters"></div>
+      </div>
+    </div>
+    <div class="story-grid" id="storyGrid"></div>
+  </main>
+
+  <div id="storyModal" class="story-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <button id="closeStory" class="story-close" type="button" aria-label="Закрыть">×</button>
+    <p class="story-kicker"><span id="storyCat"></span><span aria-hidden="true"> · </span><span id="storyTitle"></span></p>
+    <div class="story-split" id="storySplit">
+      <div class="story-stage" id="storyStage">
+        <button id="storyPrev" class="story-hit story-hit-prev" type="button" aria-label="Предыдущий слайд"></button>
+        <img id="storyImg" alt="">
+        <button id="storyNext" class="story-hit story-hit-next" type="button" aria-label="Следующий слайд"></button>
+      </div>
+      <aside id="storyDrawer" class="story-side">
+        <p id="storyCaption" class="story-caption"></p>
+        <button id="copyStory" class="outline" type="button">Скопировать подпись</button>
+      </aside>
+    </div>
+    <div class="story-bar">
+      <div id="storyDots" class="story-dots"></div>
+      <output id="storyCount" aria-live="polite"></output>
+      <button id="toggleCaption" class="outline" type="button">Подпись</button>
+    </div>
+  </div>
+
+  <dialog id="infoModal" class="info-panel" aria-labelledby="infoTitle">
+    <div class="panelhead">
+      <h2 id="infoTitle">Информация</h2>
+      <button id="closeInfo" type="button" class="x" aria-label="Закрыть" autofocus>×</button>
+    </div>
+    <div id="infoBody" class="info-body"></div>
+    <div id="infoExtra" class="info-extra hidden"></div>
+  </dialog>
+
+  <footer>
+    <a class="logo footer-logo" href="index.html">WORN<span>.</span></a>
+    <p>SELECTED. RE-SELECTED.</p>
+    <a href="catalog.html" class="tg-link">КАТАЛОГ</a>
+  </footer>
+
+  <div class="worn-cursor" id="wornCursor" aria-hidden="true">
+    <span class="worn-cursor-dot"></span>
+    <span class="worn-cursor-ring"></span>
+  </div>
+
+  <script src="config.js?v=23"></script>
+  <div id="saveNotice" class="save-notice" role="status"></div>
+  <script src="ui.js?v=53"></script>
+  <script src="studio.js?v=53"></script>
+  <script src="stories.js?v=53"></script>
+</body>
+</html>
