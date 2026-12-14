@@ -273,27 +273,3 @@
     if (event.persisted) reloadDiscount();
   });
 })();
-
-/* Один курсор на страницу. Точка движется точно за мышью без задержки. */
-(() => {
-  if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
-  const cursor = document.getElementById("wornCursor");
-  const root = document.documentElement;
-  const interactive = "a, button, [role='button'], .existing-photos .thumb img, select";
-  function hide() {
-    root.classList.remove("has-worn-cursor");
-    cursor.classList.remove("is-on", "is-down");
-  }
-  window.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse" || e.target.closest("dialog, input, textarea, [contenteditable]")) return hide();
-    cursor.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
-    root.classList.add("has-worn-cursor");
-    cursor.classList.add("is-on");
-    cursor.classList.toggle("is-hover", !!e.target.closest(interactive));
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", hide);
-  window.addEventListener("blur", hide);
-  window.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
-  window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
-  window.addEventListener("pointercancel", hide);
-})();

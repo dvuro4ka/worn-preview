@@ -334,6 +334,38 @@ button.menu-item::after {
 .cta.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px #4a4a4a }
 .cta.ghost:hover { color: var(--acid); box-shadow: inset 0 0 0 1px var(--acid) }
 .hero-actions .cta { gap: 24px; padding: 14px 20px; font-size: 12px }
+/* Быстрый переход к своему размеру в наличии. Во время загрузки место под ряд
+   зарезервировано, чтобы кнопка каталога не сдвигалась под курсором. */
+.hero-actions { --size-gap: clamp(16px, 2.7vh, 30px); min-width: 0 }
+.hero-stats:empty + .hero-actions::after { content: ""; display: block; height: calc(44px + var(--size-gap)) }
+.size-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: var(--size-gap);
+}
+.size-jump > span { font-size: clamp(14px, 1vw, 17px); font-weight: 550; color: #c8c8c8 }
+#sizeLinks { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0 }
+#sizeLinks a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 5px 9px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid #525252;
+  border-radius: 4px;
+  background: #141414;
+  transition: background .16s, color .16s, border-color .16s;
+}
+#sizeLinks a:is(:active, :focus-visible) { color: var(--bg); background: var(--acid); border-color: var(--acid) }
+@media (hover: hover) {
+  #sizeLinks a:hover { color: var(--bg); background: var(--acid); border-color: var(--acid) }
+}
 .arrow { flex: none; transition: transform .18s var(--ease); pointer-events: none }
 @media (hover: hover) and (pointer: fine) {
   .cta:hover { transform: translateY(-1px) }
@@ -509,13 +541,16 @@ button { color: inherit }
   .hero-content {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
     column-gap: 3.4vw;
     width: min(90%, 1640px);
     padding: 0;
     margin-inline: auto;
   }
   .hero-content > :not(.cover) { grid-column: 1 }
+  /* Свободное место над и под текстом делится поровну при любой высоте фото. */
+  .hero-content::before, .hero-content::after { content: ""; grid-column: 1 }
+  .hero-content::after { grid-row: -2 }
   .hero-content > .eyebrow { align-self: end; font-size: clamp(11px, .75vw, 14px); margin-bottom: 28px }
   .hero-title { font-size: clamp(46px, 5.34vw, 97px); margin-bottom: 24px }
   .hero-lead { max-width: 30em; margin-bottom: 24px; font-size: clamp(16px, 1.22vw, 21px) }
@@ -547,13 +582,29 @@ button { color: inherit }
   .hero-title { font-size: min(10.3vw, 5.75svh, 57px); margin-bottom: clamp(12px, 1.7svh, 20px) }
   .hero-lead { max-width: 100%; font-size: clamp(14px, 3.7vw, 17px); margin-bottom: clamp(17px, 2.8svh, 28px); line-height: 1.36; text-wrap: balance }
   .hero-signature { display: none }
-  .hero-actions { grid-row: 5; margin-top: clamp(16px, 2.8svh, 30px) }
+  .hero-actions { grid-row: 5; --size-gap: 12px; margin-top: clamp(16px, 2.8svh, 30px) }
+  .size-jump { justify-content: space-between; gap: 8px }
   .hero-actions .cta { width: 100%; justify-content: space-between; min-height: 50px }
-  /* На коротком экране меняется ширина колонки деталей. Подпись и стрелки
-     занимают всю строку, а основное фото сохраняет пропорции 3 к 4. */
-  #showcase { grid-row: 4; --photo-limit: max(186px, var(--room) - 338px) }
-  .cover-pics { width: 100%; max-height: var(--photo-limit) }
-  .cover-frame { grid-template-columns: min(66.3%, calc(var(--photo-limit) * .75)) minmax(0, 1fr) }
+  #showcase { grid-row: 4 }
+  .cover-pics { width: 100% }
+  /* На смартфоне оставляем место для кнопок с учётом панели браузера.
+     Для длинного списка размеров и при сильном увеличении даём странице вырасти. */
+  @supports (width: 1cqh) and selector(:has(a)) {
+    .hero-content:not(:has(#sizeLinks a:nth-child(6))) {
+      grid-template-rows: auto auto auto minmax(192px, 1fr) auto;
+      min-height: 0;
+      max-height: max(390px, var(--room) - 32px);
+    }
+    #showcase {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-self: stretch;
+      min-height: 0;
+    }
+    .cover-stage { min-height: 0 }
+    .cover-pics { max-height: 100%; container-type: size }
+    .cover-frame { grid-template-columns: min(66.3%, 75cqh) minmax(0, 1fr) }
+  }
   .cover-info { gap: 12px; padding-top: 10px }
   .cover-sub, .cover-price s { font-size: 13px }
   .cover-price strong, .cover-name { font-size: clamp(15px, 4.25vw, 20px) }
@@ -563,8 +614,13 @@ button { color: inherit }
   .hero { padding-block: 12px calc(12px + max(var(--safe-bottom), var(--toolbar))) }
   .hero-content > .eyebrow, .hero-stats, .hero-title { margin-bottom: 12px }
   .hero-lead { display: none }
-  .hero-actions { margin-top: 14px }
-  #showcase { --photo-limit: max(187px, var(--room) - 263px) }
+  .hero-actions { margin-top: 14px; --size-gap: 10px }
+}
+@media (max-width: 379px), (min-width: 560px) and (max-width: 750px) and (max-height: 600px) {
+  .size-jump { gap: 4px }
+  .size-jump > span { font-size: 13px }
+  #sizeLinks { gap: 3px }
+  #sizeLinks a { padding-inline: 5px; font-size: 13px }
 }
 @media (max-width: 379px), (max-height: 660px) {
   .cover-info { gap: 8px; padding-top: 8px }
@@ -576,9 +632,8 @@ button { color: inherit }
   .hero-content > .eyebrow { display: none }
   .hero-stats { grid-column: 1 / -1; justify-self: start; margin-bottom: 7px }
   .hero-title { font-size: min(10.1vw, 5.4svh); margin-bottom: 9px }
-  .hero-actions { margin-top: 10px }
+  .hero-actions { margin-top: 10px; --size-gap: 8px }
   .hero-actions .cta { min-height: 44px; padding: 10px 16px }
-  #showcase { --photo-limit: max(167px, var(--room) - 230px) }
 }
 @media (max-height: 640px), (max-width: 359px) {
   .cover-stage .save-btn { top: calc(50% - 22px); right: 7px }
@@ -592,16 +647,26 @@ button { color: inherit }
   .hero-signature, .hero-content > .eyebrow, .hero-stats { font-size: 9px }
   .hero-signature { display: none }
   .hero-content > .eyebrow, .hero-title, .hero-lead, .hero-stats { margin-bottom: 10px }
+  .hero-actions { --size-gap: 8px }
+  .size-jump { column-gap: 8px }
   .hero-actions .cta { min-height: 44px; padding: 9px 16px; font-size: 11px; gap: 18px }
   #showcase { width: 100% }
   .cover-pics { max-height: max(128px, var(--room) - 80px); width: 100% }
 }
-@media (min-width: 560px) and (max-height: 400px) {
+@media (min-width: 560px) and (max-height: 445px) {
   .hero-lead { display: none }
   .cover-frame { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) }
   .cover-frame a:first-child img { object-fit: contain }
   .cover-frame a:first-child { background: #141414 }
   .cover-price s { display: none }
+}
+
+@media (min-width: 560px) and (max-width: 640px) and (max-height: 600px) {
+  .size-jump > span { display: none }
+}
+@media (min-width: 560px) and (max-height: 360px) {
+  .hero-content > .eyebrow { display: none }
+  .hero-title { font-size: min(5.5vw, 9vh) }
 }
 
 /* Ленты главной */
@@ -1089,48 +1154,18 @@ html:has(.modal:not(.hidden), .story-lightbox:not(.hidden), #infoModal[open]) { 
   .story-lightbox:not(.is-caption) .story-side { max-height: 0 }
 }
 
-/* Белый аккуратный курсор + анимации (только мышь / трекпад). */
+/* Стрелка с тонким контуром на светлых фото. Браузер сам рисует курсор
+   и сохраняет системное поведение при вводе текста и перетаскивании. */
 @media (hover: hover) and (pointer: fine) {
-  html.has-worn-cursor, html.has-worn-cursor *:not(dialog,dialog *) { cursor: none !important; }
-  html.has-worn-cursor input,
-  html.has-worn-cursor textarea,
-  html.has-worn-cursor [contenteditable="true"] { cursor: text !important; }
+  :root {
+    --worn-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2.8 1.2 14 3.7Q15.7 4.1 14 4.9L9 7.1Q7.7 7.7 7.1 9L4.9 14Q4.1 15.7 3.7 14L1.2 2.8Q.8 .8 2.8 1.2Z' fill='white' stroke='%23101010' stroke-width='1.25' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2;
+    cursor: var(--worn-arrow), auto;
+  }
+  :is(a[href], button:enabled, select, [role="button"], summary, label[for]) {
+    cursor: var(--worn-arrow), pointer;
+  }
+  :is(input:not([type="file"]), textarea, [contenteditable="true"]) { cursor: text }
 }
-.worn-cursor{
-  position:fixed; left:-11px; top:-11px; width:22px; height:22px;
-  pointer-events:none; z-index:9999; opacity:0;
-  transform:translate3d(-100px,-100px,0);
-  transition:opacity .2s ease;
-  mix-blend-mode:difference;
-}
-html.has-worn-cursor:not(:has(dialog[open])) .worn-cursor.is-on{opacity:1}
-.worn-cursor-dot{
-  position:absolute; left:50%; top:50%;
-  width:8px; height:8px; margin:-4px 0 0 -4px;
-  background:#fff; border-radius:50%;
-  transition:transform .18s cubic-bezier(.2,.8,.2,1), background .18s ease, border-radius .18s ease;
-  box-shadow:0 0 0 1px rgba(0,0,0,.15);
-}
-.worn-cursor-ring{
-  position:absolute; left:50%; top:50%;
-  width:22px; height:22px; margin:-11px 0 0 -11px;
-  border:1.5px solid rgba(255,255,255,.85);
-  border-radius:50%;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1), opacity .22s ease, border-color .18s ease;
-  opacity:.9;
-}
-.worn-cursor.is-hover .worn-cursor-dot{
-  transform:scale(.55);
-  background:#c7ff36;
-}
-.worn-cursor.is-hover .worn-cursor-ring{
-  transform:scale(1.55);
-  border-color:#c7ff36;
-  opacity:1;
-}
-.worn-cursor.is-down .worn-cursor-dot{transform:scale(.35)}
-.worn-cursor.is-down .worn-cursor-ring{transform:scale(.75); opacity:.55}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important }
-  .worn-cursor { display: none }
 }

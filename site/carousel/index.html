@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Отобранная одежда в единственном экземпляре. Заказ через Telegram.">
   <meta name="twitter:image" content="https://dvuro4ka.github.io/worn-preview/carousel.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='6' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23f0f0f0'%3EW%3C/text%3E%3Ccircle cx='53' cy='43' r='5' fill='%23c7ff36'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=53">
+  <link rel="stylesheet" href="style.css?v=54">
   <script src="legacy-redirect.js?v=33"></script>
 </head>
 <body data-page="home">
@@ -79,6 +79,10 @@
         <p class="hero-stats" id="heroStats" aria-live="polite"></p>
         <div class="hero-actions">
           <a class="cta" href="catalog.html">Смотреть каталог<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <nav class="size-jump" aria-label="Вещи в наличии по размеру" id="sizeJump" hidden>
+            <span>Размер</span>
+            <div id="sizeLinks"></div>
+          </nav>
         </div>
 
         <div class="cover" id="showcase" role="region" aria-label="Вещи в наличии" aria-roledescription="карусель">
@@ -204,16 +208,11 @@
     </div>
   </div>
 
-  <div class="worn-cursor" id="wornCursor" aria-hidden="true">
-    <span class="worn-cursor-dot"></span>
-    <span class="worn-cursor-ring"></span>
-  </div>
-
   <script src="config.js?v=23"></script>
   <div id="saveNotice" class="save-notice" role="status"></div>
-  <script src="ui.js?v=53"></script>
-  <script src="studio.js?v=53"></script>
-  <script src="stories.js?v=53"></script>
-  <script defer src="app.js?v=53"></script>
+  <script src="ui.js?v=54"></script>
+  <script src="studio.js?v=54"></script>
+  <script src="stories.js?v=54"></script>
+  <script defer src="app.js?v=54"></script>
 </body>
 </html>

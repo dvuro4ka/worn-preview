@@ -123,12 +123,27 @@
   const wrapped = step => (slide + step + selection.length) % selection.length;
   const translate = dx => "translate3d(" + dx + "px,0,0)";
 
-  function setCover(items, { money, normSize }) {
+  // Размеры берём из всего доступного ассортимента до отбора фотографий для карусели.
+  function showSizes(available, normSize, sizeRank) {
+    const sizes = [...new Set(available.map(p => normSize(p.size)).filter(Boolean))];
+    sizes.sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b, "ru"));
+    $("sizeLinks").replaceChildren(...sizes.map(size => {
+      const link = node("a", "", size);
+      link.href = "catalog.html?size=" + encodeURIComponent(size) + "&avail=1";
+      link.setAttribute("aria-label", "Показать размер " + size + " в наличии");
+      return link;
+    }));
+    $("sizeJump").hidden = !sizes.length;
+  }
+
+  function setCover(items, { money, normSize, sizeRank }) {
     if (!cover) return;
     priceText = money;
     normalizeSize = normSize;
+    const available = items.filter(p => !p.reserved && !p.sold);
+    showSizes(available, normSize, sizeRank);
     const currentId = selection[slide]?.id;
-    selection = items.filter(p => !p.reserved && !p.sold && (p.images?.[0] || p.thumbs?.[0])).slice(0, 6);
+    selection = available.filter(p => p.images?.[0] || p.thumbs?.[0]).slice(0, 6);
     slide = Math.max(0, selection.findIndex(p => p.id === currentId));
     frames.clear();
     drag = null;

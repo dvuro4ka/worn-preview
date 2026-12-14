@@ -808,7 +808,7 @@
     const track = $("reelTrack");
     if (!box || !track) return;
     const picks = reelPicks();
-    studio.setCover(picks, { money, normSize });
+    studio.setCover(picks, { money, normSize, sizeRank });
     if (!picks.length) {
       box.hidden = true;
       return;
