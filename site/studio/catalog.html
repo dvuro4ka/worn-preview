@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://lzzqtjedilnwjnqauddk.supabase.co; img-src 'self' data: https://lzzqtjedilnwjnqauddk.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="color-scheme" content="light">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://lzzqtjedilnwjnqauddk.supabase.co">
+  <title>Каталог — WORN</title>
+  <meta name="description" content="Каталог WORN: худи, свитшоты, футболки и верхняя одежда в единственном экземпляре.">
+  <link rel="canonical" href="https://wornitem.ru/catalog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://dvuro4ka.github.io/worn-preview/studio/catalog.html">
+  <meta property="og:title" content="Каталог — WORN">
+  <meta property="og:description" content="Отобранная одежда в единственном экземпляре. Заказ через Telegram.">
+  <meta property="og:image" content="https://dvuro4ka.github.io/worn-preview/studio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="WORN — отобранная одежда">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Каталог — WORN">
+  <meta name="twitter:description" content="Отобранная одежда в единственном экземпляре. Заказ через Telegram.">
+  <meta name="twitter:image" content="https://dvuro4ka.github.io/worn-preview/studio.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='6' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23f0f0f0'%3EW%3C/text%3E%3Ccircle cx='53' cy='43' r='5' fill='%23c7ff36'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=52">
+</head>
+<body data-page="catalog">
+  <header class="top">
+    <a class="skip-link" href="#catalog">К содержанию</a>
+    <a class="logo" href="index.html" id="logoTap" aria-label="WORN, главная">WORN<span aria-hidden="true"></span></a>
+    <nav class="site-links" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html" aria-current="page">Каталог</a>
+      <a href="stories.html">Журнал</a>
+      <a href="https://t.me/wornitem" data-telegram target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="saved-nav" id="savedNav" href="catalog.html?saved=1" aria-label="Избранное">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 5.2A5.7 5.7 0 0 0 12 6.4a5.7 5.7 0 0 0-8.7-1.2C.9 7.7 1.4 11.6 4 14.2L12 21l8-6.8c2.6-2.6 3.1-6.5.7-9Z"/></svg><span>Избранное</span><span id="savedCount" hidden></span>
+    </a>
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Открыть меню" aria-controls="menuDropdown" aria-expanded="false">
+      <svg class="menu-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <g class="menu-lines">
+          <path d="M3 6h13M8 18h13"/>
+          <path class="menu-accent" d="M3 12h18"/>
+        </g>
+        <path class="menu-cross" d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+    <nav id="menuDropdown" class="menu-dropdown" aria-label="Меню" hidden>
+      <a class="menu-item menu-nav-item" href="index.html">Главная</a>
+      <a class="menu-item menu-nav-item" href="catalog.html" aria-current="page">Каталог</a>
+      <a class="menu-item menu-nav-item" href="stories.html">Журнал</a>
+      <a class="menu-item menu-nav-item" href="https://t.me/wornitem" data-telegram target="_blank" rel="noopener">Telegram</a>
+      <div class="menu-separator"></div>
+      <button id="menuDiscount" class="menu-item" type="button" aria-haspopup="dialog">Скидки <span id="menuOffer"></span></button>
+      <button id="menuDelivery" class="menu-item" type="button" aria-haspopup="dialog">Доставка</button>
+      <button id="menuReturn" class="menu-item" type="button" aria-haspopup="dialog">Возврат</button>
+    </nav>
+    <div class="menu-shade" aria-hidden="true"></div>
+  </header>
+
+  <main id="catalog" tabindex="-1">
+    <div class="sectionhead">
+      <div>
+        <h1 id="catalogTitle">Каталог</h1>
+        <p class="catalog-count" id="catalogCount" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <label class="studio-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="search" placeholder="Вещь, бренд или цвет" class="search-input" autocomplete="off" aria-label="Поиск по каталогу">
+        </label>
+        <button id="filterToggle" aria-controls="filters" aria-expanded="false" type="button">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Фильтры<span id="filterCount" hidden></span>
+        </button>
+        <select id="sort" aria-label="Сортировка">
+          <option value="new">Сначала новые</option>
+          <option value="low">Сначала дешевле</option>
+          <option value="high">Сначала дороже</option>
+        </select>
+      </div>
+    </div>
+    <div class="current-filters" id="currentFilters" hidden></div>
+    <div id="filters" class="filters">
+      <div class="filter-block">
+        <p class="filter-label">Категория</p>
+        <div class="filter-row" id="catFilters"></div>
+      </div>
+      <div class="filter-selects">
+        <label class="filter-field" id="sizeField">Размер
+          <select id="sizeSelect" aria-label="Размер"></select>
+        </label>
+        <label class="filter-field" id="colorField">Цвет
+          <select id="colorSelect" aria-label="Цвет"></select>
+        </label>
+        <label class="filter-field" id="brandField">Бренд
+          <select id="brandSelect" aria-label="Бренд"></select>
+        </label>
+        <label class="filter-field" id="condField">Состояние
+          <select id="condSelect" aria-label="Состояние"></select>
+        </label>
+        <button id="availChip" class="chip" type="button">В наличии</button>
+        <button id="resetFilters" class="chip reset-chip" type="button" hidden>Сбросить</button>
+      </div>
+    </div>
+    <noscript><style>#products{display:none}</style><p class="noscript">Для просмотра каталога нужен включённый JavaScript.</p></noscript>
+    <div id="products" class="grid">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </main>
+
+  <dialog id="infoModal" class="info-panel" aria-labelledby="infoTitle">
+    <div class="panelhead">
+      <h2 id="infoTitle">Информация</h2>
+      <button id="closeInfo" type="button" class="x" aria-label="Закрыть" autofocus>×</button>
+    </div>
+    <div id="infoBody" class="info-body"></div>
+    <div id="infoExtra" class="info-extra hidden"></div>
+  </dialog>
+
+  <footer>
+    <a class="logo footer-logo" href="index.html" aria-label="WORN, главная">WORN<span aria-hidden="true"></span></a>
+    <p>SELECTED. RE-SELECTED.</p>
+    <a id="tgFooter" data-telegram href="https://t.me/wornitem" class="tg-link" target="_blank" rel="noopener">Telegram <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m4 16 12-12M5 4h11v11"/></svg></a>
+  </footer>
+  <div id="sellerInfo" class="seller-info hidden"></div>
+
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="product-panel">
+      <button id="closeProduct" class="x product-close" type="button" aria-label="Закрыть">×</button>
+      <div class="product-photos">
+        <div class="photo-viewer">
+          <div class="product-gallery" id="productGallery" tabindex="0" role="region" aria-label="Фотографии вещи"></div>
+          <button type="button" id="photoPrev" class="photo-nav" aria-label="Предыдущее фото"><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" id="photoNext" class="photo-nav" aria-label="Следующее фото"><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <div id="photoNumber" class="photo-number"></div>
+        </div>
+        <div class="gallery-dots" id="galleryDots"></div>
+      </div>
+      <div class="product-info">
+        <div class="brand-row">
+          <p class="brand" id="pmBrand"></p>
+          <button type="button" class="save-btn" id="pmSave" aria-label="В избранное"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 5.2A5.7 5.7 0 0 0 12 6.4a5.7 5.7 0 0 0-8.7-1.2C.9 7.7 1.4 11.6 4 14.2L12 21l8-6.8c2.6-2.6 3.1-6.5.7-9Z"/></svg></button>
+        </div>
+        <h2 id="pmTitle"></h2>
+        <p class="meta" id="pmMeta"></p>
+        <p class="price" id="pmPrice"></p>
+        <p class="pm-offer hidden" id="pmOffer"></p>
+        <div class="sold-badge hidden" id="pmSold">Продано</div>
+        <div class="sold-badge reserved hidden" id="pmReserved">В брони</div>
+        <div class="measure" id="pmMeasure" hidden></div>
+        <div class="description" id="pmDesc"></div>
+        <div class="order-notes">
+          <button type="button" data-info="delivery" aria-haspopup="dialog">Доставка</button>
+          <button type="button" data-info="return" aria-haspopup="dialog">Возврат</button>
+        </div>
+      </div>
+      <div class="product-actions">
+        <a id="pmBuy" class="cta" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
+        <button id="pmShare" class="outline share-btn" type="button">Поделиться</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=23"></script>
+  <div id="saveNotice" class="save-notice" role="status" aria-live="polite"></div>
+  <script src="ui.js?v=52"></script>
+  <script src="studio.js?v=52"></script>
+  <script defer src="app.js?v=52"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://lzzqtjedilnwjnqauddk.supabase.co; img-src 'self' data: https://lzzqtjedilnwjnqauddk.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="stories.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://lzzqtjedilnwjnqauddk.supabase.co">
+  <title>WORN</title>
+  <meta name="description" content="WORN: отобранная одежда в единственном экземпляре. Худи, свитшоты, футболки, верхняя одежда. Заказ через Telegram.">
+  <link rel="canonical" href="https://wornitem.ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://dvuro4ka.github.io/worn-preview/dima/">
+  <meta property="og:title" content="WORN · Версия Димы">
+  <meta property="og:description" content="Отобранная одежда в единственном экземпляре. Заказ через Telegram.">
+  <meta property="og:image" content="https://dvuro4ka.github.io/worn-preview/dima.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="WORN — отобранная одежда">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WORN">
+  <meta name="twitter:description" content="Отобранная одежда в единственном экземпляре. Заказ через Telegram.">
+  <meta name="twitter:image" content="https://dvuro4ka.github.io/worn-preview/dima.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='6' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' fill='%23f0f0f0'%3EW%3C/text%3E%3Ccircle cx='53' cy='43' r='5' fill='%23c7ff36'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=51">
+  <script src="legacy-redirect.js?v=33"></script>
+</head>
+<body data-page="home">
+  <header class="top">
+    <a class="skip-link" href="#main">К содержанию</a>
+    <a class="logo" href="index.html" id="logoTap" aria-label="WORN, главная">WORN<span>.</span></a>
+    <nav class="site-links" aria-label="Разделы">
+      <a href="index.html" aria-current="page">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="stories.html">Журнал</a>
+      <a href="https://t.me/wornitem" data-telegram target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Открыть меню" aria-controls="menuDropdown" aria-expanded="false">
+      <svg class="menu-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <g class="menu-lines">
+          <path d="M3 6h13M8 18h13"/>
+          <path class="menu-accent" d="M3 12h18"/>
+        </g>
+        <path class="menu-cross" d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+    <nav id="menuDropdown" class="menu-dropdown" aria-label="Меню" hidden>
+      <a class="menu-item menu-nav-item" href="index.html" aria-current="page">Главная</a>
+      <a class="menu-item menu-nav-item" href="catalog.html">Каталог</a>
+      <a class="menu-item menu-nav-item" href="stories.html">Журнал</a>
+      <a class="menu-item menu-nav-item" href="https://t.me/wornitem" data-telegram target="_blank" rel="noopener">Telegram</a>
+      <div class="menu-separator"></div>
+      <button id="menuDiscount" class="menu-item" type="button" aria-haspopup="dialog">Скидки <span id="menuOffer"></span></button>
+      <button id="menuDelivery" class="menu-item" type="button" aria-haspopup="dialog">Доставка</button>
+      <button id="menuReturn" class="menu-item" type="button" aria-haspopup="dialog">Возврат</button>
+    </nav>
+    <div class="menu-shade" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" data-enter>
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="eyebrow">CURATED / RUSSIA</p>
+        <h1 class="hero-title">Вещи, у которых<br> есть <span>история</span></h1>
+        <p class="hero-lead">Отобранная одежда в единственном экземпляре.<span class="hero-signature">VINTAGE · SPORTSWEAR · EVERYDAY</span></p>
+        <p class="hero-stats" id="heroStats"></p>
+        <div class="hero-actions">
+          <a class="cta" href="catalog.html">Смотреть каталог<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="circle-wrap">
+          <button type="button" class="motion-control" id="radarMotion" aria-label="Приостановить анимацию радара" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="pause-icon" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+              <path class="play-icon" d="M4 2l10 6-10 6z"/>
+            </svg>
+          </button>
+          <div class="radar" aria-hidden="true">
+            <div class="radar-ring r1"></div>
+            <div class="radar-ring r2"></div>
+            <div class="radar-ring r3"></div>
+            <div class="radar-sweep"></div>
+            <div class="radar-blips" id="radarBlips"></div>
+            <div class="radar-center"></div>
+          </div>
+
+          <!-- Три фразы на равных дугах, со сдвигом, чтобы текст не попадал на шов пути -->
+          <svg class="circle-text" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <path id="circlePath" d="M 150, 150 m -115, 0 a 115,115 0 1,1 230,0 a 115,115 0 1,1 -230,0"/>
+            </defs>
+            <text class="circle-phrase">
+              <textPath href="#circlePath" startOffset="16.667%" text-anchor="middle">ВЕЩИ С ИСТОРИЕЙ</textPath>
+            </text>
+            <text class="circle-phrase">
+              <textPath href="#circlePath" startOffset="50%" text-anchor="middle">ОТОБРАННАЯ ОДЕЖДА</textPath>
+            </text>
+            <text class="circle-phrase">
+              <textPath href="#circlePath" startOffset="83.333%" text-anchor="middle">ЕДИНСТВЕННЫЕ ЭКЗЕМПЛЯРЫ</textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band reel" id="reel" aria-labelledby="reelTitle" hidden>
+      <div class="band-head">
+        <div>
+          <p class="eyebrow">СЕЙЧАС В ОТБОРЕ</p>
+          <h2 id="reelTitle">Вещи</h2>
+        </div>
+        <div class="band-actions">
+          <a class="journal-more" href="catalog.html">Весь каталог</a>
+          <div class="reel-nav" id="reelNav" hidden>
+            <button type="button" id="reelPrev" aria-label="Предыдущие вещи"><svg class="arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+            <button type="button" id="reelNext" aria-label="Следующие вещи"><svg class="arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="reel-track" id="reelTrack" tabindex="0" role="region" aria-label="Вещи в наличии, сначала новые"></div>
+      <div class="reel-bar" id="reelBar" hidden aria-hidden="true"><span id="reelBarThumb"></span></div>
+    </section>
+
+    <section class="band journal" id="journal" aria-labelledby="journalTitle">
+      <div class="band-head">
+        <div>
+          <p class="eyebrow">ЗАМЕТКИ ИЗ ОТБОРА</p>
+          <h2 id="journalTitle">Журнал</h2>
+        </div>
+        <a class="journal-more" href="stories.html">Все выпуски</a>
+      </div>
+      <div class="story-track" id="storyTrack" tabindex="0" role="region" aria-label="Последние выпуски журнала"></div>
+    </section>
+
+    <section class="steps" aria-label="Как заказать">
+      <article>
+        <b>01</b>
+        <h2>Выбираешь</h2>
+        <p>Каждая вещь в одном экземпляре: размер, цвет и замеры уже на карточке.</p>
+      </article>
+      <article>
+        <b>02</b>
+        <h2>Пишешь</h2>
+        <p>Кнопка в карточке открывает Telegram с названием и ценой. Там же согласуем доставку.</p>
+      </article>
+      <article>
+        <b>03</b>
+        <h2>Получаешь</h2>
+        <p>Оплата переводом, затем СДЭК, Boxberry или Почта России. Обычно 2–7 дней.</p>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="infoModal" class="info-panel" aria-labelledby="infoTitle">
+    <div class="panelhead">
+      <h2 id="infoTitle">Информация</h2>
+      <button id="closeInfo" type="button" class="x" aria-label="Закрыть" autofocus>×</button>
+    </div>
+    <div id="infoBody" class="info-body"></div>
+    <div id="infoExtra" class="info-extra hidden"></div>
+  </dialog>
+
+  <footer>
+    <a class="logo footer-logo" href="index.html" aria-label="WORN, главная">WORN<span>.</span></a>
+    <p>SELECTED. RE-SELECTED.</p>
+    <a id="tgFooter" data-telegram href="https://t.me/wornitem" class="tg-link" target="_blank" rel="noopener">TELEGRAM ↗</a>
+  </footer>
+  <div id="sellerInfo" class="seller-info hidden"></div>
+
+  <div class="worn-cursor" id="wornCursor" aria-hidden="true">
+    <span class="worn-cursor-dot"></span>
+    <span class="worn-cursor-ring"></span>
+  </div>
+
+  <script src="config.js?v=23"></script>
+  <script src="ui.js?v=51"></script>
+  <script src="stories.js?v=51"></script>
+  <script defer src="app.js?v=51"></script>
+</body>
+</html>
